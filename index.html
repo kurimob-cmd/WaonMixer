@@ -293,7 +293,8 @@ document.getElementById("timer").addEventListener("click",e=>{
 
 // --- share ---
 function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
-function shareUrl(){ return location.origin+location.pathname+"#"+mixToHash(); }
+const SHARE_BASE=/(^|\.)itch\.(io|zone)$/.test(location.hostname)?"https://kurimob-cmd.github.io/WaonMixer/":location.origin+location.pathname;/* itch iframe: share links point to GitHub Pages */
+function shareUrl(){ return SHARE_BASE+"#"+mixToHash(); }
 document.getElementById("copyBtn").addEventListener("click",async()=>{
   updateHash();
   try{ await navigator.clipboard.writeText(shareUrl()); toast("Link copied — your mix is in it"); }
